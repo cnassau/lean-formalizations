@@ -47,7 +47,8 @@ private theorem oldComp_assoc_app {a b c e : C} (d : SimplexCategoryᵒᵖ)
       (eComp SSet.{u} a b e).app d (f, (eComp SSet.{u} b c e).app d (g, h)) :=
   congr($(e_assoc SSet.{u} a b c e).app d ⟨f, g, h⟩)
 
-private theorem postcomposeWord_assoc_app (T : SSet.{u}) (n : ℕ) (a : C) (d : SimplexCategoryᵒᵖ)
+/-- Two successive postcompositions on an actual word compose their old arrows. -/
+theorem postcomposeWord_assoc_app (T : SSet.{u}) (n : ℕ) (a : C) (d : SimplexCategoryᵒᵖ)
     (p : (wordOfLength x y w a T n).obj d) (f : (a ⟶[SSet.{u}] z).obj d)
     (g : (z ⟶[SSet.{u}] z').obj d) :
     (postcomposeWord x y w z' z T n).app d ((postcomposeWord x y w z a T n).app d (p, f), g) =
