@@ -125,6 +125,21 @@ private theorem reduceAt_append_earlier (n : ℕ) (i : Fin (n + 1)) (d : Simplex
     ((wordLastOldArrow x y w z T (n + 1)).app d raw) = _
   rw [hpre, hslot, htail]
 
+/-- Reducing within the prefix of an appended word leaves the appended slot and final
+old arrow in place. The inputs are the actual restricted prefix and appended word. -/
+theorem reduceEnrichedWordSlot_app_append_castSucc (n : ℕ) (i : Fin (n + 1))
+    (d : SimplexCategoryᵒᵖ) (p : (restrictedWord x y w x S n i : SSet.{u}).obj d)
+    (t : T.obj d) (b : (y ⟶[SSet.{u}] z).obj d)
+    (q : (restrictedWord x y w z S (n + 1) i.castSucc : SSet.{u}).obj d)
+    (hq : q.val = (appendSlotIso x y w z T (n + 1)).hom.app d (p.val, t, b)) :
+    (reduceEnrichedWordSlot w z h (n + 1) i.castSucc).app d q =
+      (appendSlotIso x y w z T n).hom.app d ((reduceEnrichedWordSlot w x h n i).app d p, t, b) := by
+  have hm := (appendAt_earlier_mem w z (S := S) n i d p.val t b).2 p.property
+  have eq : q = ⟨appendAt w z (x := x) (y := y) (n + 1) d p.val t b, hm⟩ :=
+    Subtype.ext hq
+  rw [eq]
+  exact reduceAt_append_earlier w z h n i d p.val t b p.property
+
 private theorem reduceAt_append_last (n : ℕ) (d : SimplexCategoryᵒᵖ)
     (p : (wordOfLength x y w x T n).obj d) (t : T.obj d) (b : (y ⟶[SSet.{u}] z).obj d) (ht : t ∈ S.obj d) :
     reduceAt w z h n (Fin.last n) d (appendAt w z (x := x) (y := y) n d p t b)
