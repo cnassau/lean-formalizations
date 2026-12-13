@@ -71,7 +71,9 @@ private theorem restrict_pasteLeft (w : p ≫ G = q)
     eqToHom_trans, eqToHom_refl, Category.id_comp, Iso.refl_inv, id_whiskerRight,
     Category.comp_id]
 
-private theorem isAbsKan_iff_restrictRight (w : q ≫ F = p)
+/-- Right whiskering by `G` preserves and reflects absolute right liftings through `p`
+when `q ≫ F = p` and the counit on `p` is the indicated equality cell. -/
+theorem isAbsKan_iff_restrictRight (w : q ≫ F = p)
     {eε : p ≫ (G ≫ F) = p ≫ 𝟙 X} (h : p ◁ b.counit = eqToHom eε)
     {d : D ⟶ X} (ρ : s ≫ p ⟶ d) (e : s ≫ q = (s ≫ p) ≫ G) :
     Nonempty (RightLift.IsAbsKan (RightLift.mk s ρ)) ↔
@@ -83,7 +85,9 @@ private theorem isAbsKan_iff_restrictRight (w : q ≫ F = p)
   rw [restrict_pasteRight b w h ρ e] at hp
   exact (isAbsKan_transportRight_iff (Iso.refl s) (eqToIso w) (Iso.refl d) ρ).symm.trans hp
 
-private theorem isAbsKan_iff_restrictLeft (w : p ≫ G = q)
+/-- Right whiskering by `F` preserves and reflects absolute left liftings through `q`
+when `p ≫ G = q` and the unit on `q` is the indicated equality cell. -/
+theorem isAbsKan_iff_restrictLeft (w : p ≫ G = q)
     {eη : q ≫ 𝟙 Y = q ≫ (F ≫ G)} (h : q ◁ b.unit = eqToHom eη)
     {d : D ⟶ Y} (η : d ⟶ s ≫ q) (e : s ≫ p = (s ≫ q) ≫ F) :
     Nonempty (LeftLift.IsAbsKan (LeftLift.mk s η)) ↔
