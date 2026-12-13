@@ -89,10 +89,6 @@ namespace LeanFormalizations.InfinityCosmos.HomotopyTwoCategory
 
 variable {C : Type u} [Category.{v} C] [SimplicialCategory C] {T X Y : C}
 
-private theorem homFunctor_obj_bijective (T X : C) :
-    Function.Bijective (homFunctor T X).obj :=
-  ((homEquiv' T X).trans SSet.HomotopyCategory.objEquiv.symm).bijective
-
 /-- An isofibration of an ∞-cosmos is a 2-categorical isofibration
 (Elements B.4.4). Lift the given invertible 2-cell at its specified
 source. The lifted cell right-whiskers to the original one after the

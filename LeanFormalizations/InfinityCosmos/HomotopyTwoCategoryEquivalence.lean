@@ -42,6 +42,10 @@ def homFunctor (X Y : C) : (of X ⟶ of Y) ⥤ (sHom X Y).HomotopyCategory where
   map_id _ := rfl
   map_comp _ _ := rfl
 
+/-- The native hom comparison identifies 1-cells with the vertices of the simplicial hom. -/
+theorem homFunctor_obj_bijective (X Y : C) : Function.Bijective (homFunctor X Y).obj :=
+  ((homEquiv' X Y).trans SSet.HomotopyCategory.objEquiv.symm).bijective
+
 /-- Every vertex of the simplicial hom is the image of a 1-cell, and
 `twoCellEquiv` identifies the morphisms between each pair. -/
 instance homFunctor_isEquivalence (X Y : C) : (homFunctor X Y).IsEquivalence where
