@@ -98,7 +98,8 @@ theorem homIso_inv_naturality :
       (𝟙 _ ⊗ₘ (T.homIso X).inv) ≫ sHomComp Y X T.obj :=
   inverse_naturality _ _ _ _ _ T.homIso_naturality
 
-private theorem mapHom_braiding (K : InfinityCosmos C) (A B A' B' : C) :
+/-- Swapping factors commutes with the simplicial action of binary products. -/
+theorem mapHom_braiding (K : InfinityCosmos C) (A B A' B' : C) :
     mapHom K A B A' B' ≫ eHomWhiskerLeft SSet.{v} (A ⨯ B) (prod.braiding A' B').hom =
       (β_ _ _).hom ≫ mapHom K B A B' A' ≫
         eHomWhiskerRight SSet.{v} (prod.braiding A B).hom (B' ⨯ A') := by
