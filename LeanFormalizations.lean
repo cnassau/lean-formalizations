@@ -7,6 +7,7 @@ import LeanFormalizations.InfinityCosmos.HomotopyTwoCategory
 import LeanFormalizations.InfinityCosmos.Cotensor
 import LeanFormalizations.InfinityCosmos.SimplicialCotensorMaps
 import LeanFormalizations.InfinityCosmos.Basic
+import LeanFormalizations.InfinityCosmos.CotensorRestrictionIsofibration
 import LeanFormalizations.InfinityCosmos.CosmologicalFunctor
 import LeanFormalizations.InfinityCosmos.QuasicategoryCotensor
 import LeanFormalizations.InfinityCosmos.QuasicategoryProducts
