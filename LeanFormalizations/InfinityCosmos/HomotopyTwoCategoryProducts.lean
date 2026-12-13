@@ -18,8 +18,8 @@ into an ordinary terminal object has exactly one 1-cell and one 2-cell.
 The calculations use Mathlib's
 [dependent product of functors](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Pi/Basic.lean#L181-L193)
 by Simon Hudon and Kim Morrison (copyright (c) 2020 Kim Morrison),
-[transport of a limiting fan](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Limits/Preserves/Shapes/Products.lean#L463-L470)
-by Kim Morrison and Bhavik Mehta (copyright (c) 2020 Kim Morrison and Bhavik Mehta), and
+[transport of a limiting fan](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/Limits/Shapes/Products.lean#L463-L470)
+by Kim Morrison and Bhavik Mehta (copyright (c) 2018 Kim Morrison), and
 [transport of morphisms by isomorphisms](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/CategoryTheory/HomCongr.lean#L39-L51)
 by Yury Kudryashov (copyright (c) 2019 Yury Kudryashov).
 All rights reserved. Mathlib is licensed under Apache-2.0
