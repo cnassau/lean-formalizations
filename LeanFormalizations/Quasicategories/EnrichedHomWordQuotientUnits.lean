@@ -41,7 +41,8 @@ private theorem concatEnrichedWordAt_app_leftUnit (n : ℕ) (d : SimplexCategory
     exact (congrArg (Sigma.mk (0 + n + 1)) (concatEnrichedWord_app_append x y w w z T 0 n d
       ((eId SSet.{u} w).app d PUnit.unit) q t b)).trans (congrArg append (ih x q))
 
-private theorem concatEnrichedWord_app_rightUnit (n : ℕ) (d : SimplexCategoryᵒᵖ)
+/-- Appending the literal old identity on the right leaves the original raw word unchanged. -/
+theorem concatEnrichedWord_app_rightUnit (n : ℕ) (d : SimplexCategoryᵒᵖ)
     (a : (wordOfLength x y w z T n).obj d) :
     (concatEnrichedWord x y w z T n 0 z).app d (a, (eId SSet.{u} z).app d PUnit.unit) = a := by
   cases n with
