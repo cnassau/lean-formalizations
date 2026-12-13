@@ -11,7 +11,8 @@ The face colimit of an inner horn is carried to the existing horn thickening
 by a realization that preserves that colimit and agrees with the ordinal
 thickening on standard simplices. The isomorphism identifies the realized
 horn inclusion with the inclusion of the horn thickening into the ordinal
-thickening, as used in the proof of HTT Lemma 2.2.5.2.
+thickening, as used in the proof of HTT Lemma 2.2.5.2. The actual realized
+inclusion induces ordinary anodyne extensions on every enriched Hom.
 -/
 
 public section
@@ -239,6 +240,66 @@ theorem innerHornRealizationIso_comp_inclusion [PreservesColimit (innerHornFaceD
     e.hom.app ⦋n + 1⦌ ≫ ordinals.map (SimplexCategory.δ j) at h
   rw [h]
   exact ((e.app ⦋n + 1⦌).inv_hom_id_assoc _).symm
+
+private theorem isIso_homMap_iso {A B : SCat.{u}} (f : A ≅ B) {x y : A} {s t : B}
+    (hx : f.hom.obj x = s) (hy : f.hom.obj y = t) : IsIso (homMap f.hom hx hy) := by
+  subst s t
+  have hx' : f.inv.obj (f.hom.obj x) = x := congrArg (fun F ↦ F.obj x) f.hom_inv_id
+  have hy' : f.inv.obj (f.hom.obj y) = y := congrArg (fun F ↦ F.obj y) f.hom_inv_id
+  refine ⟨homMap f.inv hx' hy', ?_, ?_⟩
+  · rw [homMap_comp f.hom_inv_id rfl rfl hx' hy' rfl rfl]
+    exact Category.comp_id _
+  · rw [homMap_comp f.inv_hom_id hx' hy' rfl rfl rfl rfl]
+    exact Category.comp_id _
+
+include e in
+/-- The actual realized inclusion of a generating inner horn induces an ordinary Kan anodyne
+extension on the enriched Hom of every ordered pair of its realized objects. -/
+theorem anodyneExtensions_realizedInnerHornHom [PreservesColimit (innerHornFaceDiagram.{u} i) R]
+    (h₀ : 0 < i) (h₁ : i < Fin.last (n + 2)) (x y : R.obj (Λ[n + 2, i] : SSet.{u})) :
+    SSet.anodyneExtensions ((R.map (Λ[n + 2, i].ι)).map x y) := by
+  let a := innerHornRealizationIso e i h₀ h₁
+  let b := e.app ⦋n + 2⦌
+  let j := innerHornThickeningInclusion.{u} i
+  let r := R.map (Λ[n + 2, i].ι)
+  have square : a.hom ≫ j = r ≫ b.hom := innerHornRealizationIso_comp_inclusion e i h₀ h₁
+  have hx : b.hom.obj (r.obj x) = j.obj (a.hom.obj x) :=
+    congrArg (fun F ↦ F.obj x) square.symm
+  have hy : b.hom.obj (r.obj y) = j.obj (a.hom.obj y) :=
+    congrArg (fun F ↦ F.obj y) square.symm
+  let left := homMap a.hom (a := x) (b := y) rfl rfl
+  let top := homMap j (a := a.hom.obj x) (b := a.hom.obj y) rfl rfl
+  let bottom := homMap r (a := x) (b := y) rfl rfl
+  let right := homMap b.hom hx hy
+  have comm : left ≫ top = bottom ≫ right :=
+    (homMap_comp rfl rfl rfl rfl rfl rfl rfl).trans
+      (homMap_comp square.symm rfl rfl hx hy rfl rfl).symm
+  let : IsIso left := isIso_homMap_iso a rfl rfl
+  let : IsIso right := isIso_homMap_iso b hx hy
+  have htop : SSet.anodyneExtensions top := by
+    dsimp only [top, homMap]
+    rw [eqToHom_refl, Category.comp_id]
+    exact anodyneExtensions_hornHom_ι (c := (⟨i⟩ : ULift.{u} (Fin (n + 3))))
+      (bot_lt_iff_ne_bot.2 fun h ↦ h₀.ne' (congrArg ULift.down h))
+      (lt_top_iff_ne_top.2 fun h ↦ h₁.ne (congrArg ULift.down h))
+      (a.hom.obj x).as (a.hom.obj y).as
+  have hcomp := (SSet.anodyneExtensions.cancel_left_of_respectsIso left top).2 htop
+  rw [comm] at hcomp
+  have h := (SSet.anodyneExtensions.cancel_right_of_respectsIso bottom right).1 hcomp
+  simpa only [bottom, homMap, eqToHom_refl, Category.comp_id] using h
+
+include e in
+/-- Ordinary anodyneness with both endpoint identifications of the actual realized Hom made
+explicit. -/
+theorem anodyneExtensions_realizedInnerHornHomMap [PreservesColimit (innerHornFaceDiagram.{u} i) R]
+    (v : R ⋙ objects ≅ vertices) (h₀ : 0 < i) (h₁ : i < Fin.last (n + 2))
+    {x y : (Λ[n + 2, i] : SSet.{u}) _⦋0⦌} {s t : (Δ[n + 2] : SSet.{u}) _⦋0⦌}
+    (hx : (Λ[n + 2, i].ι).app (op ⦋0⦌) x = s)
+    (hy : (Λ[n + 2, i].ι).app (op ⦋0⦌) y = t) :
+    SSet.anodyneExtensions (realizedHomMap R v (Λ[n + 2, i].ι) hx hy) := by
+  unfold realizedHomMap homMap
+  exact (SSet.anodyneExtensions.cancel_right_of_respectsIso _ _).2
+    (anodyneExtensions_realizedInnerHornHom e i h₀ h₁ (vertex R v x) (vertex R v y))
 
 end
 end LeanFormalizations.Quasicategories.CoherentWeight
