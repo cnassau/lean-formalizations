@@ -106,6 +106,7 @@ abbrev enrichedWord (x y w z : C) (T : SSet.{u}) (n : ℕ) : SSet.{u} :=
   (w ⟶[SSet.{u}] x) ⊗ (middleWord (y ⟶[SSet.{u}] x) T n ⊗ (y ⟶[SSet.{u}] z))
 
 /-- The projection of an enriched Hom word to the actual new arrow in the specified slot. -/
+@[expose]
 def enrichedWordSlot (x y w z : C) (T : SSet.{u}) (n : ℕ) (i : Fin (n + 1)) :
     enrichedWord x y w z T n ⟶ T :=
   snd _ _ ≫ fst _ _ ≫ middleWordSlot (y ⟶[SSet.{u}] x) T n i
