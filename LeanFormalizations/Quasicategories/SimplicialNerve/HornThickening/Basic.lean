@@ -5,7 +5,8 @@ Authors: The Tau Ceti contributors
 
 Source: https://github.com/TauCetiProject/TauCeti/blob/38562b7210f11a7569af0bf99309755482b1108c/TauCeti/AlgebraicTopology/SimplicialNerve/HornThickening/Basic.lean
 Changes: relocated the imports and generalized the extension construction to
-provide lifts over a prescribed bottom simplicial functor.
+provide lifts over a prescribed bottom simplicial functor and extensions with
+a prescribed extreme Hom map.
 -/
 module
 
@@ -532,6 +533,36 @@ private theorem extension_ι : (ι J c).comp SSet (extension F g hg) = F := by
   exact (Category.comp_id _).trans (hg x.as y.as)
 
 end Extension
+
+/-- A compatible map on the extreme Hom determines an extension out of the ordinal thickening.
+The Hom map of the extension agrees with the given map after the endpoint identifications
+from its restriction to the horn. -/
+theorem exists_extension_of_extremeMap
+    (m : (SimplicialThickening.mk (⊥ : J) ⟶[SSet] .mk ⊤) ⟶
+      (F.obj ⟨⊥⟩ ⟶[SSet] F.obj ⟨⊤⟩))
+    (hm : (hornHom c ⊥ ⊤).ι ≫ m = F.map ⟨⊥⟩ ⟨⊤⟩) :
+    ∃ (G : EnrichedFunctor SSet (SimplicialThickening J) D)
+      (h : (ι J c).comp SSet G = F),
+        G.map ⟨⊥⟩ ⟨⊤⟩ ≫ eqToHom (congrArg
+          (fun P : EnrichedFunctor SSet (HornThickening J c) D ↦
+            (P.obj ⟨⊥⟩ ⟶[SSet] P.obj ⟨⊤⟩)) h) = m := by
+  classical
+  let g (x y : J) :
+      (SimplicialThickening.mk x ⟶[SSet] .mk y) ⟶ (F.obj ⟨x⟩ ⟶[SSet] F.obj ⟨y⟩) := by
+    by_cases h : x = ⊥ ∧ y = ⊤
+    · obtain ⟨rfl, rfl⟩ := h
+      exact m
+    · letI := isIso_hornHom_ι c h
+      exact inv (hornHom c x y).ι ≫ F.map ⟨x⟩ ⟨y⟩
+  have hg (x y : J) : (hornHom c x y).ι ≫ g x y = F.map ⟨x⟩ ⟨y⟩ := by
+    by_cases h : x = ⊥ ∧ y = ⊤
+    · obtain ⟨rfl, rfl⟩ := h
+      simpa [g] using hm
+    · let := isIso_hornHom_ι c h
+      simp [g, h]
+  refine ⟨extension F g hg, extension_ι F g hg, ?_⟩
+  change g ⊥ ⊤ ≫ 𝟙 _ = m
+  simp [g]
 
 include h₁ h₂ in
 variable [SSet.KanComplex (F.obj ⟨⊥⟩ ⟶[SSet] F.obj ⟨⊤⟩)] in
