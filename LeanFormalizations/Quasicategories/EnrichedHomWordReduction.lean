@@ -110,7 +110,8 @@ the original enriched composition of the two old morphisms. -/
     let old := lift (word ≫ snd _ _ ≫ snd _ _) (snd _ _) ≫ eComp SSet.{u} y p z
     lift (word ≫ fst _ _) (lift (word ≫ snd _ _ ≫ fst _ _) old)
 
-private theorem postcomposeWord_slot (p : C) (T : SSet.{u}) (n : ℕ) (i : Fin (n + 1)) :
+/-- Postcomposition changes the final old arrow and leaves every new slot projection unchanged. -/
+theorem postcomposeWord_slot (p : C) (T : SSet.{u}) (n : ℕ) (i : Fin (n + 1)) :
     postcomposeWord x y w z p T (n + 1) ≫ enrichedWordSlot x y w z T n i =
       fst _ _ ≫ enrichedWordSlot x y w p T n i := by
   apply SSet.hom_ext
