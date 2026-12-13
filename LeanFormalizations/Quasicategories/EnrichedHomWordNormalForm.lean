@@ -191,7 +191,7 @@ theorem wordReduction_eqvGen_iff_normalForm_eq (p q : EnrichedWordAt x y w z T d
 abbrev EnrichedWordQuotientAt := Quot (wordReduction w z h d)
 
 /-- The old enriched Hom maps into the degreewise quotient by length-zero words. -/
-def oldHomIntoWordQuotient (p : (wordOfLength x y w z T 0).obj d) :
+@[expose] def oldHomIntoWordQuotient (p : (wordOfLength x y w z T 0).obj d) :
     EnrichedWordQuotientAt w z h d :=
   Quot.mk _ ⟨0, p⟩
 
