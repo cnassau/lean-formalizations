@@ -84,7 +84,8 @@ private theorem wordLastSlot_eq (T : SSet.{u}) (n : ℕ) :
     rw [middleWordSlot, Fin.lastCases_last]
     rfl
 
-private theorem appendSlotIso_slot_castSucc (T : SSet.{u}) (n : ℕ) (i : Fin (n + 1)) :
+/-- Appending a slot preserves the original projections on the nonempty prefix. -/
+theorem appendSlotIso_slot_castSucc (T : SSet.{u}) (n : ℕ) (i : Fin (n + 1)) :
     (appendSlotIso x y w z T (n + 1)).hom ≫ enrichedWordSlot x y w z T (n + 1) i.castSucc =
       fst _ _ ≫ enrichedWordSlot x y w x T n i := by
   rw [← wordPrefix_slot]
@@ -94,7 +95,8 @@ private theorem appendSlotIso_slot_castSucc (T : SSet.{u}) (n : ℕ) (i : Fin (n
   exact (Category.assoc e.hom (e.inv ≫ π) slot).symm.trans
     (congrArg (· ≫ slot) (e.hom_inv_id_assoc π))
 
-private theorem appendSlotIso_slot_last (T : SSet.{u}) (n : ℕ) :
+/-- The last projection of an appended word is its new slot. -/
+theorem appendSlotIso_slot_last (T : SSet.{u}) (n : ℕ) :
     (appendSlotIso x y w z T n).hom ≫ enrichedWordSlot x y w z T n (Fin.last n) =
       snd _ _ ≫ fst _ _ := by
   rw [← wordLastSlot_eq]
