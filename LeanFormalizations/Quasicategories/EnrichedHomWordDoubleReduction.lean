@@ -162,6 +162,19 @@ private theorem reduceAt_append_last (n : ℕ) (d : SimplexCategoryᵒᵖ)
           (wordLastOldArrow x y w z T n).app d raw)) = _
   rw [hpre, hslot, htail]
 
+/-- Reducing the last appended slot postcomposes its actual prefix by the attaching
+image followed by the original final old arrow. -/
+theorem reduceEnrichedWordSlot_app_append_last (n : ℕ) (d : SimplexCategoryᵒᵖ)
+    (p : (wordOfLength x y w x T n).obj d) (t : T.obj d) (b : (y ⟶[SSet.{u}] z).obj d)
+    (ht : t ∈ S.obj d) (q : (restrictedWord x y w z S n (Fin.last n) : SSet.{u}).obj d)
+    (hq : q.val = (appendSlotIso x y w z T n).hom.app d (p, t, b)) :
+    (reduceEnrichedWordSlot w z h n (Fin.last n)).app d q =
+      (postcomposeWord x y w z x T n).app d (p, (eComp SSet.{u} x y z).app d (h.app d ⟨t, ht⟩, b)) := by
+  have hm := (appendAt_last_mem w z (S := S) n d p t b).2 ht
+  have eq : q = ⟨appendAt w z (x := x) (y := y) n d p t b, hm⟩ := Subtype.ext hq
+  rw [eq]
+  exact reduceAt_append_last w z h n d p t b ht
+
 private theorem reduceAt_congr (n : ℕ) (i : Fin (n + 1)) (d : SimplexCategoryᵒᵖ)
     {p q : (enrichedWord x y w z T n).obj d} (eq : p = q)
     (hp : slotMember w z (S := S) n i d p) (hq : slotMember w z (S := S) n i d q) :
