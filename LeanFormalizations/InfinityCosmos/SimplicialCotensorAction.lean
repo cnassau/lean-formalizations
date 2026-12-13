@@ -65,14 +65,16 @@ theorem uncurry_mapHom (T : SimplicialCotensor J A) (U : SimplicialCotensor J B)
     uncurry (T.mapHom U ≫ (U.homIso T.obj).hom) = T.eval ▷ sHom A B ≫ sHomComp T.obj A B := by
   rw [mapHom, Category.assoc, Iso.inv_hom_id, Category.comp_id, uncurry_curry]
 
-private theorem uncurry_homIso (U : SimplicialCotensor J B)
+/-- Uncurrying the cotensor comparison evaluates after composing in the simplicial hom. -/
+theorem uncurry_homIso (U : SimplicialCotensor J B)
     {W : SSet.{v}} (p : W ⟶ sHom X U.obj) :
     uncurry (p ≫ (U.homIso X).hom) =
       J ◁ p ≫ (β_ J (sHom X U.obj)).hom ≫ sHom X U.obj ◁ U.eval ≫ sHomComp X U.obj B := by
   change uncurry (p ≫ cotensorComparison U.eval X) = _
   rw [uncurry_natural_left, cotensorComparison, uncurry_curry]
 
-private theorem eval_ext (U : SimplicialCotensor J B)
+/-- Two maps into the cotensored hom agree if their evaluations agree in every degree. -/
+theorem eval_ext (U : SimplicialCotensor J B)
     {W : SSet.{v}} {p q : W ⟶ sHom X U.obj}
     (h : ∀ (n : SimplexCategoryᵒᵖ) (w : W.obj n) (j : J.obj n),
       (sHomComp X U.obj B).app n (p.app n w, U.eval.app n j) =
@@ -93,7 +95,8 @@ theorem eval_mapHom (T : SimplicialCotensor J A) (U : SimplicialCotensor J B)
   rw [uncurry_homIso] at e
   exact congrArg (fun p ↦ p.app n (j, a)) e
 
-private theorem assoc_app {n : SimplexCategoryᵒᵖ}
+/-- Enriched composition of three simplices in the same degree is associative. -/
+theorem assoc_app {n : SimplexCategoryᵒᵖ}
     (a : (sHom X A).obj n) (b : (sHom A B).obj n) (d : (sHom B D).obj n) :
     (sHomComp X B D).app n ((sHomComp X A B).app n (a, b), d) =
       (sHomComp X A D).app n (a, (sHomComp A B D).app n (b, d)) :=
