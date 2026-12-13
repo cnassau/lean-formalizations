@@ -241,7 +241,8 @@ theorem innerHornRealizationIso_comp_inclusion [PreservesColimit (innerHornFaceD
   rw [h]
   exact ((e.app ⦋n + 1⦌).inv_hom_id_assoc _).symm
 
-private theorem isIso_homMap_iso {A B : SCat.{u}} (f : A ≅ B) {x y : A} {s t : B}
+/-- An isomorphism of simplicial categories induces an isomorphism on the marked Hom. -/
+theorem isIso_homMap_iso {A B : SCat.{u}} (f : A ≅ B) {x y : A} {s t : B}
     (hx : f.hom.obj x = s) (hy : f.hom.obj y = t) : IsIso (homMap f.hom hx hy) := by
   subst s t
   have hx' : f.inv.obj (f.hom.obj x) = x := congrArg (fun F ↦ F.obj x) f.hom_inv_id
