@@ -18,7 +18,7 @@ public section
 open CategoryTheory Limits Opposite
 open scoped Simplicial
 
-universe u
+universe u w w'
 
 namespace LeanFormalizations.Quasicategories.FixedObjectSimplicialEnrichment
 
@@ -28,7 +28,7 @@ noncomputable section
 
 attribute [local instance] enrichedFunctorCategory
 
-variable {J : Type u} [SmallCategory J] {i : J} (hi : IsInitial i)
+variable {J : Type w} [Category.{w'} J] {i : J} (hi : IsInitial i)
 
 /-- The actual arrows from the initial stage give natural constant object labels
 when their object functions are bijective. -/
