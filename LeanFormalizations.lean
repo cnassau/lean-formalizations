@@ -158,6 +158,7 @@ import LeanFormalizations.InfinityCosmos.GenericArrow
 import LeanFormalizations.InfinityCosmos.ArrowEndpointPair
 import LeanFormalizations.InfinityCosmos.CommaConstruction
 import LeanFormalizations.InfinityCosmos.CommaMap
+import LeanFormalizations.InfinityCosmos.CommaEquivalence
 import LeanFormalizations.InfinityCosmos.GenericArrowComparison
 import LeanFormalizations.InfinityCosmos.ArrowPastingFactorization
 import LeanFormalizations.InfinityCosmos.ArrowWeakUniversalProperty
