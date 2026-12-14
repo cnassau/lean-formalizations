@@ -162,6 +162,7 @@ import LeanFormalizations.InfinityCosmos.CommaEquivalence
 import LeanFormalizations.InfinityCosmos.CommaFibration
 import LeanFormalizations.InfinityCosmos.CommaWeakUniversalProperty
 import LeanFormalizations.InfinityCosmos.CommaClassification
+import LeanFormalizations.InfinityCosmos.CommaFiberedUniqueness
 import LeanFormalizations.InfinityCosmos.OplaxCommaMap
 import LeanFormalizations.InfinityCosmos.OplaxCommaFunctoriality
 import LeanFormalizations.InfinityCosmos.MappingSpace
