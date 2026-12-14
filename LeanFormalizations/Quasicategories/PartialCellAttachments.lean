@@ -123,6 +123,7 @@ theorem partialCell_transition {s t : Set c.ι} (h : s ⊆ t) (i : s) :
 
 /-- The partial attachments and their inclusion maps form a diagram on subsets
 of the original family of cells. -/
+@[expose]
 def partialAttachmentDiagram : Set c.ι ⥤ C where
   obj := c.partialAttachment
   map h := c.partialTransition (leOfHom h)
@@ -137,6 +138,7 @@ def partialAttachmentDiagram : Set c.ι ⥤ C where
     simp
 
 /-- The empty partial attachment compares to the original base. -/
+@[expose]
 def partialAttachmentEmptyIso : c.partialAttachment ∅ ≅ X where
   hom := (c.partialAttachCells ∅).desc (𝟙 X) (fun i ↦ (Set.notMem_empty _ i.property).elim)
     (fun i ↦ (Set.notMem_empty _ i.property).elim)
