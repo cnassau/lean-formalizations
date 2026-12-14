@@ -158,6 +158,7 @@ import LeanFormalizations.InfinityCosmos.HomotopyTwoCategoryBinaryProduct
 import LeanFormalizations.InfinityCosmos.GenericArrow
 import LeanFormalizations.InfinityCosmos.ArrowEndpointPair
 import LeanFormalizations.InfinityCosmos.CoherentEndpointPair
+import LeanFormalizations.InfinityCosmos.BrownFactorization
 import LeanFormalizations.InfinityCosmos.CommaConstruction
 import LeanFormalizations.InfinityCosmos.CommaMap
 import LeanFormalizations.InfinityCosmos.CommaEquivalence
