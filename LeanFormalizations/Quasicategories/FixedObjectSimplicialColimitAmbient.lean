@@ -91,7 +91,8 @@ private theorem intoOriginalTarget_ontoReindexing {A : FixedObjectSimplicialEnri
   cases f
   rfl
 
-private theorem ontoReindexing_map {A : FixedObjectSimplicialEnrichment.{u} C}
+/-- The reindexed map is the original Hom map with its given endpoint labels. -/
+theorem ontoReindexing_map {A : FixedObjectSimplicialEnrichment.{u} C}
     {D : SCat.{u}} (f : asSmallSimplicialCategory A ⟶ D) {objects : C → D}
     (h : f.obj = objects) (x y : C) :
     Map.map (ontoReindexing f h) x y =
