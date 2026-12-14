@@ -60,7 +60,8 @@ noncomputable section
 variable {D : Type u} [Category.{v} D] [SimplicialCategory D]
 variable (K : InfinityCosmos D) {A B C A' B' C' : D}
 
-private theorem unit_postcompose (p : A ⟶ A') :
+/-- Postcomposition of the unit cotensor is the given map. -/
+theorem unit_postcompose (p : A ⟶ A') :
     (SimplicialCotensor.unit A).postcompose (SimplicialCotensor.unit A') p = p := by
   apply ((SimplicialCotensor.unit A').homEquiv (SimplicialCotensor.unit A).obj).injective
   rw [SimplicialCotensor.postcompose, Equiv.apply_symm_apply]
