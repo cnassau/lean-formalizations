@@ -168,6 +168,7 @@ import LeanFormalizations.InfinityCosmos.CommaClassification
 import LeanFormalizations.InfinityCosmos.CommaLegIso
 import LeanFormalizations.InfinityCosmos.CommaFiberedUniqueness
 import LeanFormalizations.InfinityCosmos.CommaFiberedTransport
+import LeanFormalizations.InfinityCosmos.CommaRepresentation
 import LeanFormalizations.InfinityCosmos.OplaxCommaMap
 import LeanFormalizations.InfinityCosmos.OplaxCommaChange
 import LeanFormalizations.InfinityCosmos.OplaxCommaFunctoriality
