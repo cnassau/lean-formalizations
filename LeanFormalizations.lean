@@ -58,6 +58,7 @@ import LeanFormalizations.Quasicategories.SimplicialEnrichedCollage
 import LeanFormalizations.Quasicategories.SimplicialEnrichedCollageProduct
 import LeanFormalizations.Quasicategories.FinalVertices
 import LeanFormalizations.CompleteSegalSpaces.Basic
+import LeanFormalizations.CompleteSegalSpaces.BoundedWedge
 import LeanFormalizations.CompleteSegalSpaces.Finality
 import LeanFormalizations.CompleteSegalSpaces.YonedaEvaluation
 import LeanFormalizations.CompleteSegalSpaces.Reedy
