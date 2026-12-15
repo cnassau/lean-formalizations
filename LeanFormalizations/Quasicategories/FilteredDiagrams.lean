@@ -12,6 +12,11 @@ import Mathlib.AlgebraicTopology.SimplicialSet.Monoidal
 HTT Definition 5.3.1.7 asks for an extension across the right cone on every
 sufficiently small diagram shape. Example 5.3.1.9 obtains these extensions from
 a retraction of the inclusion into the right cone on the whole quasicategory.
+
+The subcomplex criterion was requested by Dharmavati213 in
+[Hub #1692](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1692).
+See [Book #194](https://github.com/higher-category-formalization/higher-topos-theory/pull/194)
+at `eb72d03bc84438144be77f81969abc3538d83461`.
 -/
 
 @[expose] public section
@@ -19,7 +24,7 @@ a retraction of the inclusion into the right cone on the whole quasicategory.
 open CategoryTheory
 open scoped Simplicial CategoryTheory.Prod
 
-universe u v
+universe u v w
 
 namespace LeanFormalizations.Quasicategories
 
@@ -30,6 +35,33 @@ structure IsKappaFiltered (C : SSet.{u}) (κ : Cardinal.{v}) : Prop where
   isRegular : κ.IsRegular
   extend {K : SSet.{u}} (hK : IsKappaSmall K κ) (f : K ⟶ C) :
     ∃ g : simplicialJoin K (Δ[0] : SSet.{u}) ⟶ C, simplicialJoinInl K Δ[0] ≫ g = f
+
+/-- Testing the inclusions of small subcomplexes suffices for HTT 5.3.1.7.
+Every diagram maps onto its range, so the epi bound applies to that range. -/
+theorem isKappaFiltered_iff_subcomplex (C : SSet.{u}) (κ : Cardinal.{v}) :
+    IsKappaFiltered C κ ↔ C.Quasicategory ∧ κ.IsRegular ∧
+      ∀ A : C.Subcomplex, IsKappaSmall A κ →
+        ∃ g : simplicialJoin A (Δ[0] : SSet.{u}) ⟶ C, simplicialJoinInl A Δ[0] ≫ g = A.ι := by
+  refine ⟨fun h ↦ ⟨h.quasicategory, h.isRegular, fun A hA ↦ h.extend hA A.ι⟩, ?_⟩
+  rintro ⟨hC, hκ, test⟩
+  refine ⟨hC, hκ, ?_⟩
+  intro K hK f
+  let r := SSet.Subcomplex.toRange f
+  obtain ⟨g, hg⟩ := test _ (hasCardinalLT_nonDegenerate_of_epi r hK)
+  refine ⟨simplicialJoinBifunctor.map (r ×ₘ 𝟙 (Δ[0] : SSet.{u})) ≫ g, ?_⟩
+  rw [← Category.assoc, simplicialJoinInl_naturality, Category.assoc, hg]
+  exact SSet.Subcomplex.toRange_ι f
+
+/-- Changing the universe of the bound leaves the size test unchanged. -/
+theorem isKappaFiltered_lift_iff (C : SSet.{u}) (κ : Cardinal.{v}) :
+    IsKappaFiltered C (Cardinal.lift.{w} κ) ↔ IsKappaFiltered C κ := by
+  constructor
+  · intro h
+    exact ⟨h.quasicategory, Cardinal.isRegular_lift_iff.mp h.isRegular,
+      fun hK ↦ h.extend ((hasCardinalLT_lift_iff _ _).mpr hK)⟩
+  · intro h
+    exact ⟨h.quasicategory, Cardinal.isRegular_lift_iff.mpr h.isRegular,
+      fun hK ↦ h.extend ((hasCardinalLT_lift_iff _ _).mp hK)⟩
 
 /-- Filteredness is `ℵ₀`-filteredness. -/
 abbrev IsFiltered (C : SSet.{u}) : Prop :=

@@ -9,6 +9,11 @@ public import Mathlib.SetTheory.Cardinal.HasCardinalLT
 The size condition used for the diagram shapes in *Higher Topos Theory*,
 Definition 5.3.1.7, counts nondegenerate simplices in all degrees. The finite case
 is the diagram size used in the proof of Lemma 5.3.1.14.
+
+The epi bound was requested by Dharmavati213 in
+[Hub #1692](https://github.com/higher-category-formalization/synthetic-and-analytic-higher-categories/issues/1692).
+See [Book #194](https://github.com/higher-category-formalization/higher-topos-theory/pull/194)
+at `eb72d03bc84438144be77f81969abc3538d83461`.
 -/
 
 @[expose] public section
@@ -48,6 +53,23 @@ theorem IsKappaSmall.of_mono {X Y : SSet.{u}} {κ : Cardinal.{v}}
   have hxy : x = y := Subtype.ext (injective_of_mono (f.app _) hmap)
   subst y
   rfl
+
+/-- An epi cannot increase the number of nondegenerate simplices.
+Choose degreewise preimages. Degenerate simplices map to degenerate ones. -/
+theorem hasCardinalLT_nonDegenerate_of_epi {X Y : SSet.{u}} (g : X ⟶ Y) [Epi g]
+    {κ : Cardinal.{v}} (hX : HasCardinalLT X.N κ) : HasCardinalLT Y.N κ := by
+  have lift (y : Y.N) : ∃ x : X.N, SSet.S.map g x.toS = y.toS := by
+    obtain ⟨n, y, rfl⟩ := y.mk_surjective
+    have : Epi (g.app (op ⦋n⦌)) := (NatTrans.epi_iff_epi_app g).mp inferInstance _
+    obtain ⟨x, hx⟩ := (epi_iff_surjective _).mp this y.val
+    have hx' := SSet.nonDegenerate_of_app_apply g (x := x) (hx.symm ▸ y.property)
+    refine ⟨SSet.N.mk x hx', ?_⟩
+    exact congrArg (fun z : Y _⦋n⦌ ↦ SSet.S.mk z) hx
+  choose preimage spec using lift
+  apply hX.of_injective preimage
+  intro x y h
+  exact (SSet.N.ext_iff _ _).mpr ((spec x).symm.trans ((congrArg (fun z : X.N ↦
+    SSet.S.map g z.toS) h).trans (spec y)))
 
 /-- Every subcomplex of a `κ`-small simplicial set is `κ`-small. -/
 theorem IsKappaSmall.subcomplex {X : SSet.{u}} {κ : Cardinal.{v}}
