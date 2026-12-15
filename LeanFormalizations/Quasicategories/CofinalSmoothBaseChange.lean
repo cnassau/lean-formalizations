@@ -7,9 +7,12 @@ public import LeanFormalizations.Quasicategories.LeftFibrationSmooth
 /-!
 # Base change of right cofinal maps along smooth maps
 
-HTT Proposition 4.1.2.15, restricted to the smooth case. A right cofinal map
-`f : A ⟶ B` factors as a right-anodyne map followed by a right fibration with the
-right lifting property against monomorphisms. Along a smooth map `p : E ⟶ B`
+HTT Remark 4.1.2.10 (April 9 2017, printed p. 232): in a pullback square
+along a smooth map, the pullback of a cofinal map is cofinal. Here smoothness
+is the criterion of HTT Proposition 4.1.2.8(1), adopted by Definition 4.1.2.9.
+
+A right cofinal map `f : A ⟶ B` factors as a right-anodyne map followed by a
+right fibration with the right lifting property against monomorphisms. Along a smooth map `p : E ⟶ B`
 the right-anodyne leg pulls back to a right-anodyne map. The trivial leg pulls
 back to a right fibration with the same lifting property. The factor criterion
 then shows that the pulled-back leg into `E` is right cofinal. Stability of
@@ -29,8 +32,9 @@ open SSet
 
 variable {A B E A' : SSet.{u}}
 
-/-- Right cofinal maps are stable under pullback along smooth maps: in a
-pullback square of `f` along a smooth `p`, the leg into `E` is right cofinal. -/
+/-- HTT Remark 4.1.2.10. Right cofinal maps are stable under pullback along
+smooth maps: in a pullback square of `f` along a smooth `p`, the leg into `E`
+is right cofinal. -/
 theorem IsRightCofinal.of_isPullback_smooth {f : A ⟶ B} {p : E ⟶ B} {g : A' ⟶ A}
     {f' : A' ⟶ E} (sq : IsPullback g f' f p) (hf : IsRightCofinal f) (hp : smoothMaps p) :
     IsRightCofinal f' := by
@@ -56,7 +60,8 @@ theorem IsRightCofinal.of_isPullback_smooth {f : A ⟶ B} {p : E ⟶ B} {g : A' 
   exact (isRightCofinal_iff_rlp_rightFactor f' F').2
     ((monomorphisms SSet.{u}).rlp.of_isPullback (IsPullback.of_hasPullback F.p p) hq)
 
-/-- The left-fibration instance: right cofinal maps pull back to right cofinal
+/-- The left-fibration instance, from HTT Remark 4.1.2.10 and the left-fibration
+case of HTT Proposition 4.1.2.15: right cofinal maps pull back to right cofinal
 maps along left fibrations. -/
 theorem IsRightCofinal.of_isPullback_leftFibration {f : A ⟶ B} {p : E ⟶ B} {g : A' ⟶ A}
     {f' : A' ⟶ E} (sq : IsPullback g f' f p) (hf : IsRightCofinal f) (hp : leftFibrations p) :
