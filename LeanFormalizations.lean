@@ -1,3 +1,4 @@
+import LeanFormalizations.CategoryTheory.SimplicialProbeNerve
 import LeanFormalizations.InfinityCosmos.LeibnizCotensor
 import LeanFormalizations.InfinityCosmos.CoherentEndpointPushoutProduct
 import LeanFormalizations.InfinityCosmos.LeibnizIsofibrations
