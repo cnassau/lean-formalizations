@@ -160,6 +160,7 @@ import LeanFormalizations.InfinityCosmos.ArrowEndpointPair
 import LeanFormalizations.InfinityCosmos.CoherentEndpointPair
 import LeanFormalizations.InfinityCosmos.BrownFactorization
 import LeanFormalizations.InfinityCosmos.CommaConstruction
+import LeanFormalizations.InfinityCosmos.RightKanCounitComparison
 import LeanFormalizations.InfinityCosmos.CommaMap
 import LeanFormalizations.InfinityCosmos.CommaEquivalence
 import LeanFormalizations.InfinityCosmos.CommaFibration
